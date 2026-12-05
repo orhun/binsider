@@ -224,9 +224,9 @@ pub fn render_general_info(state: &mut State, frame: &mut Frame, rect: Rect) {
     let banner_area = Layout::new(
         Direction::Horizontal,
         [
-            Constraint::Length((area[1].width.checked_sub(banner_width)).unwrap_or_default() / 2),
+            Constraint::Length(area[1].width.saturating_sub(banner_width) / 2),
             Constraint::Min(banner_width),
-            Constraint::Length((area[1].width.checked_sub(banner_width)).unwrap_or_default() / 2),
+            Constraint::Length(area[1].width.saturating_sub(banner_width) / 2),
         ],
     )
     .split(area[1]);
@@ -411,9 +411,9 @@ pub fn render_general_info(state: &mut State, frame: &mut Frame, rect: Rect) {
     let info_area = Layout::new(
         Direction::Horizontal,
         [
-            Constraint::Length((area[0].width.checked_sub(info_width)).unwrap_or_default() / 2),
+            Constraint::Length(area[0].width.saturating_sub(info_width) / 2),
             Constraint::Min(info_width),
-            Constraint::Length((area[0].width.checked_sub(info_width)).unwrap_or_default() / 2),
+            Constraint::Length(area[0].width.saturating_sub(info_width) / 2),
         ],
     )
     .split(area[0])[1];
@@ -474,9 +474,9 @@ pub fn render_general_info(state: &mut State, frame: &mut Frame, rect: Rect) {
     let table_area = Layout::new(
         Direction::Horizontal,
         [
-            Constraint::Length((area[1].width.checked_sub(max_row_width)).unwrap_or_default() / 2),
+            Constraint::Length(area[1].width.saturating_sub(max_row_width) / 2),
             Constraint::Min(max_row_width),
-            Constraint::Length((area[1].width.checked_sub(max_row_width)).unwrap_or_default() / 2),
+            Constraint::Length(area[1].width.saturating_sub(max_row_width) / 2),
         ],
     )
     .split(area[1]);
