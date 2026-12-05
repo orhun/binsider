@@ -219,7 +219,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Run committed
-        uses: crate-ci/committed@master
+        uses: crate-ci/committed@v1.1.12
         with:
           args: "-vv"
           commits: "HEAD"
